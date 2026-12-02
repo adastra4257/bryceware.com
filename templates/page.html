@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$if(head-title)$$head-title$$else$$title$ · Bryce Ware$endif$</title>
+<meta name="description" content="$description$">
+<meta name="author" content="C. Bryce Ware">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffef7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="$site$$path$">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$if(head-title)$$head-title$$else$$title$ · Bryce Ware$endif$">
+<meta property="og:description" content="$description$">
+<meta property="og:url" content="$site$$path$">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/keys.js" defer></script>
+$if(hero)$<script src="/js/raster.js" defer></script>
+$endif$
+</head>
+<body class="$kind$">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="/" aria-label="Bryce Ware, home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 18v4M9 12v10M14 4v18M19 10v12M24 16v6"/></svg>
+    <span>Bryce Ware</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="/projects/"$if(nav-projects)$ aria-current="page"$endif$>Projects</a>
+    <a href="/research/"$if(nav-research)$ aria-current="page"$endif$>Research</a>
+    <a href="/cv/"$if(nav-cv)$ aria-current="page"$endif$>CV</a>
+    <a href="/leo/"$if(nav-leo)$ aria-current="page"$endif$>Leo</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+$if(hero)$
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="raster" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="label">$label$</p>
+    <h1 id="hero-title">$title$</h1>
+    <p class="lede">$lede$</p>
+  </div>
+  <p class="figcap" id="raster-readout" aria-hidden="true">fig. 0 &nbsp;laser raster over a die (illustrative)</p>
+</section>
+$else$
+<header class="page-head">
+  $if(label)$<p class="label">$label$</p>$endif$
+  <h1>$title$</h1>
+  $if(lede)$<p class="lede">$lede$</p>$endif$
+</header>
+$endif$
+
+<main id="main">
+$body$
+</main>
+
+<dialog id="keys" class="keys" aria-label="Keyboard shortcuts">
+  <p class="label">Keyboard</p>
+  <dl>
+    <div><dt>j / k</dt><dd>scroll</dd></div>
+    <div><dt>g g / G</dt><dd>top, bottom</dd></div>
+    <div><dt>g p</dt><dd>projects</dd></div>
+    <div><dt>g r</dt><dd>research</dd></div>
+    <div><dt>g c</dt><dd>CV</dd></div>
+    <div><dt>g l</dt><dd>Leo</dd></div>
+    <div><dt>g h</dt><dd>home</dd></div>
+    <div><dt>?</dt><dd>this list</dd></div>
+  </dl>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<footer class="foot">
+  <div class="foot-row">
+    <span class="label">C. Bryce Ware</span>
+    <span>Nashville, Tennessee</span>
+    <a href="/colophon/">Colophon</a>
+    <a href="/leo/privacy/">Leo privacy</a>
+  </div>
+  <p class="stamp">Last updated $build-date$ · build $commit$</p>
+</footer>
+</body>
+</html>

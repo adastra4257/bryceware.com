@@ -35,7 +35,7 @@ define page_rule
 $(call out,$(1)): $(1) $(TEMPLATE) Makefile
 	@mkdir -p $$(@D)
 	$(PANDOC) --from markdown+fenced_divs+bracketed_spans+smart \
-	  --to html5 --template $(TEMPLATE) --section-divs=false \
+	  --to html5 --template $(TEMPLATE) \
 	  --metadata site="$(SITE)" --metadata build-date="$(DATE)" \
 	  --metadata commit="$(COMMIT)" \
 	  --metadata path="$(patsubst public%index.html,%,$(patsubst public/404.html,/404,$(call out,$(1))))" \

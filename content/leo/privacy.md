@@ -2,7 +2,7 @@
 title: Leo privacy policy
 head-title: Privacy policy · Leo
 description: What Leo stores, what it sends to Anthropic, and what the developer never receives.
-label: Leo · effective December 2, 2026
+label: Leo · effective December 5, 2026
 nav-leo: true
 kind: leo
 ---
@@ -23,11 +23,15 @@ Stored in the iOS Keychain on your device and sent only to Anthropic.
 
 #### Calendars
 
-Only if you allow it. Leo reads today's and tomorrow's events so it knows what your day holds, and adds deadlines from the calendars you choose to your list.
+Only if you allow it. Leo reads today's and tomorrow's events so it knows what your day holds, and adds deadlines from the calendars you choose to your list. If Leo suggests an event and you tap Add it, the event is added to the calendar you chose, on your device, like any event you add yourself.
 
 #### Leo reader (optional)
 
 If you pair a Leo e-ink reader, your list and routine sync to it directly over an encrypted Bluetooth link.
+
+#### Hub (optional)
+
+If you pair a hub, a computer of your own running Leo's service, your list syncs with it over your own network. Nothing goes to the developer.
 
 #### No tracking
 

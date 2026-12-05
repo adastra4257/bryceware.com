@@ -18,21 +18,24 @@ Leo keeps your list, your routine and your training in one quiet place, gets to 
 
 ::: steps
 1. Install Leo on your iPhone (iOS 17 or later).
-2. Leo thinks with Anthropic's Claude using your own Anthropic account. Create one at [console.anthropic.com](https://console.anthropic.com), add a few dollars of credit, and create an API key.
-3. Paste the key into Leo's first screen. It is kept in your iPhone's Keychain.
+2. Leo thinks with Anthropic's Claude using your own Anthropic account. Create one at [console.anthropic.com](https://console.anthropic.com), add prepaid credit with auto-reload off, and create an API key. The app walks you through it.
+3. Paste the key into Leo. It is kept in your iPhone's Keychain.
 :::
 
 ## Common questions
 
 ::: qa
 What does it cost?
-:   Leo itself is free. Anthropic bills your account for what Leo uses, usually a few cents a day; Settings shows the month's estimate.
+:   Leo itself is free. Anthropic bills your account for what Leo uses, about 30 cents a day for most people. With prepaid credit and auto-reload off, Leo can never cost more than you put in. Menu, Paying for Leo, shows the month so far.
 
 Where is my data?
 :   On your iPhone, and in Leo's folder in the Files app. See the [privacy policy](/leo/privacy/).
 
 Do I need the Leo reader?
-:   No. The e-ink reader is optional and syncs with your phone over Bluetooth.
+:   No. The e-ink reader is optional and syncs with your phone over Bluetooth. [The Leo reader](/leo/reader/) has the firmware and how to install it.
+
+Can Leo change my calendar?
+:   Only when you say so. Leo may suggest an event in the chat, and it is added to a calendar you already have only when you tap Add it. Leo can move or cancel only events it added. Turn it off in Menu, Connections.
 
 How do I remove everything?
 :   Delete the app. To stop all charges, delete your key in the Anthropic Console.

@@ -1,13 +1,13 @@
 ---
 title: Leo privacy policy
 head-title: Privacy policy · Leo
-description: What Leo stores, what it sends to Anthropic, and what the developer never receives.
+description: What Leo stores, what it sends to Anthropic, and what Leo's service keeps if you pay through it.
 label: Leo · effective December 5, 2026
 nav-leo: true
 kind: leo
 ---
 
-Leo is made by C. Bryce Ware. Leo has no account and no server of its own.
+Leo is made by C. Bryce Ware. Leo thinks with Anthropic's Claude, and you choose how to pay for that: with your own Anthropic API key, or through Leo's service. With your own key, Leo has no account and no server of its own.
 
 #### What stays on your iPhone
 
@@ -15,15 +15,40 @@ Your list, routine, training log, your conversation with Leo, and Leo's notes ab
 
 #### What is sent to Anthropic
 
-When Leo thinks, it sends what it needs for that moment (that day's list, routine and training, the calendar events you allowed, recent messages, and Leo's notes) to Anthropic's Claude API, using the API key you entered. Anthropic handles that data under your own agreement with Anthropic and its privacy policy ([anthropic.com/legal/privacy](https://www.anthropic.com/legal/privacy)). The developer never receives it.
+When Leo thinks, it sends what it needs for that moment (that day's list, routine and training, the calendar events you allowed, recent messages, and Leo's notes) to Anthropic's Claude API.
+
+- With your own key, it goes straight to Anthropic under your key, and Anthropic handles it under your own agreement with Anthropic. The developer never receives it.
+- If you pay through Leo, it goes to Anthropic through Leo's service, under the developer's key. The service passes it on and keeps none of it.
+
+Either way, Anthropic's [privacy policy](https://www.anthropic.com/legal/privacy) covers what Anthropic does with it.
+
+#### Leo's service (only if you pay through Leo)
+
+Leo's service runs on Cloudflare. For each person it keeps:
+
+- the id Apple gives Leo for you when you sign in with Apple (Leo asks for no name and no email address);
+- the day you first signed in, and the invite code you used;
+- your balance, what Leo gave you to start, and the monthly limit you chose;
+- your purchases: Apple's transaction number, the product, the amount, the date, and the date of any refund;
+- for each of the last twelve months: what you were charged, what that cost at Anthropic, and how many times Leo thought.
+
+It never keeps your list, your messages, Leo's answers or files, or anything about your card: Apple takes the payment and tells the service what was bought or refunded. Request logs are turned off, and the service writes none. Paying through Leo is for people 18 and over.
 
 #### Your API key
 
-Stored in the iOS Keychain on your device and sent only to Anthropic.
+If you use your own key, it is stored in the iOS Keychain on your device and sent only to Anthropic.
+
+#### Your voice
+
+The microphone is used only while the microphone button is on. Your iPhone turns what you say into words by itself; the sound is not sent anywhere, and Leo gets only the words. Reading Leo's replies aloud uses your iPhone's own voices.
 
 #### Calendars
 
 Only if you allow it. Leo reads today's and tomorrow's events so it knows what your day holds, and adds deadlines from the calendars you choose to your list. If Leo suggests an event and you tap Add it, the event is added to the calendar you chose, on your device, like any event you add yourself.
+
+#### Updates
+
+Once a day, Leo asks the App Store whether a newer version of Leo is listed. The request names the app, not you.
 
 #### Leo reader (optional)
 
@@ -39,11 +64,11 @@ Leo has no analytics, no advertising and no tracking.
 
 #### Deleting your data
 
-Deleting the app deletes everything it stored on your iPhone. To remove data held by Anthropic or to stop charges, use the Anthropic Console.
+Deleting the app deletes everything it stored on your iPhone. If you pay through Leo, Delete account in Menu, Paying Leo, erases everything Leo's service kept; Apple keeps its own record of your purchases. If you use your own key, use the Anthropic Console to remove data held by Anthropic or to stop charges.
 
 #### Children
 
-Leo is not directed at children under 13.
+Leo is not directed at children under 13. Paying through Leo is for people 18 and over.
 
 #### Changes
 

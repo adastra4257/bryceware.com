@@ -18,15 +18,18 @@ Leo keeps your list, your routine and your training in one quiet place, gets to 
 
 ::: steps
 1. Install Leo on your iPhone (iOS 17 or later).
-2. Leo thinks with Anthropic's Claude using your own Anthropic account. Create one at [console.anthropic.com](https://console.anthropic.com), add prepaid credit with auto-reload off, and create an API key. The app walks you through it.
-3. Paste the key into Leo. It is kept in your iPhone's Keychain.
+2. Choose how Leo thinks. **Start free:** sign in with Apple, and Leo starts you with $5 of thinking; after that, add to it through the App Store. (By invitation for now, in the US, Canada and the UK.) **Or use your own key:** create an Anthropic account at [console.anthropic.com](https://console.anthropic.com), add prepaid credit with auto-reload off, and create an API key. The app walks you through it.
+3. If you chose your own key, paste it into Leo. It is kept in your iPhone's Keychain.
 :::
 
 ## Common questions
 
 ::: qa
 What does it cost?
-:   Leo itself is free. Anthropic bills your account for what Leo uses, about 30 cents a day for most people. With prepaid credit and auto-reload off, Leo can never cost more than you put in. Menu, Paying for Leo, shows the month so far.
+:   Leo itself is free. Its thinking costs about 30 cents a day for most people. Through Leo, you pay ahead through the App Store, and nothing renews on its own. With your own key, Anthropic bills your account; with prepaid credit and auto-reload off, Leo can never cost more than you put in. Menu, Paying Leo, shows the month so far.
+
+Can I talk to Leo instead of typing?
+:   Yes. Tap the microphone in the chat or in Add task, and talk. Your iPhone turns your voice into words by itself. Leo can read its replies aloud too (Menu, You).
 
 Where is my data?
 :   On your iPhone, and in Leo's folder in the Files app. See the [privacy policy](/leo/privacy/).
@@ -38,7 +41,7 @@ Can Leo change my calendar?
 :   Only when you say so. Leo may suggest an event in the chat, and it is added to a calendar you already have only when you tap Add it. Leo can move or cancel only events it added. Turn it off in Menu, Connections.
 
 How do I remove everything?
-:   Delete the app. To stop all charges, delete your key in the Anthropic Console.
+:   Delete the app. If you pay through Leo, first tap Delete account in Menu, Paying Leo. If you use your own key, delete it in the Anthropic Console to stop all charges.
 :::
 
 ## Support

@@ -44,7 +44,7 @@ The microphone is used only while the microphone button is on. Your iPhone turns
 
 #### Calendars
 
-Only if you allow it. Leo reads today's and tomorrow's events so it knows what your day holds, and adds deadlines from the calendars you choose to your list. If Leo suggests an event and you tap Add it, the event is added to the calendar you chose, on your device, like any event you add yourself.
+Only if you allow it. Leo reads your events for the coming week (today and the next six days) so it knows what your days hold, and adds deadlines from the calendars you choose to your list. If Leo suggests an event and you tap Add it, the event is added to the calendar you chose, on your device, like any event you add yourself. If you ask Leo to move or cancel one of your own events, it changes only after you tap yes, on your device. Leo never changes a meeting someone else set up.
 
 #### Updates
 

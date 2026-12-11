@@ -9,9 +9,9 @@
 @font-face { font-family: "Plex Mono"; src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
-  --paper: #fffef7; --ink: #0d0d0c; --accent: #ff1500; --surface: #f2f1ea;
-  --muted: #73726f; --rule: #dddcd4; --soft: #40403e;
-  --sage: #bbc6a9; --steel: #c1cbd9; --rose: #e1cbc8; --iris: #9ea5bf;
+  /* Leo's pastel off-white for paper; rules, muted text and surfaces are ink tints of it */
+  --paper: #f4e4df; --ink: #0d0d0c; --accent: #ff1500; --surface: #e9d5d1;
+  --muted: #655f5c; --rule: #d4c6c1; --soft: #403c3a;
   --sans: "Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --wide: 76rem; --measure: 40rem; --gut: clamp(1.1rem, 4vw, 2.5rem);
@@ -20,7 +20,6 @@
   :root {
     --paper: #121211; --ink: #f4f3ec; --accent: #ff4b3a; --surface: #1f1f1d;
     --muted: #9a9993; --rule: #33332f; --soft: #c9c8c1;
-    --sage: #3a4232; --steel: #333a45; --rose: #45373a; --iris: #3a3d52;
   }
 }
 
@@ -48,7 +47,7 @@ a:hover { color: var(--accent); }
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
 .mark { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; font-weight: 500;
   font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; }
-.mark svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.mark svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .mark:hover svg path:nth-child(3) { stroke: var(--accent); }
 .bar nav { display: flex; gap: 1.6rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; overflow-x: auto; }
 .bar nav a { text-decoration: none; padding: 0.2rem 0; border-bottom: 1px solid transparent; white-space: nowrap; }
@@ -67,6 +66,9 @@ a:hover { color: var(--accent); }
 .hero .hero-text::before { content: ""; position: absolute; inset: -2rem -2.5rem -2rem -2.5rem; z-index: -1;
   background: radial-gradient(closest-side, var(--paper) 55%, transparent); }
 .figcap { position: absolute; right: var(--gut); bottom: 1.2rem; margin: 0; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.06em; }
+.figcap a { text-decoration: none; }
+.figcap a::after { content: " →"; }
+.figcap a:hover { color: var(--accent); }
 
 /* ---- page head -------------------------------------------------------- */
 .page-head { width: 100%; max-width: var(--wide); margin: 0 auto; padding: clamp(3rem, 9vw, 6.5rem) var(--gut) 2.5rem; }
@@ -99,10 +101,7 @@ code, kbd { font-size: 0.86em; background: var(--surface); padding: 0.08em 0.35e
 /* ---- selected work cards --------------------------------------------- */
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 .card { background: var(--paper); padding: clamp(1.4rem, 3vw, 2.2rem); display: flex; flex-direction: column; gap: 0.2rem; position: relative; }
-.card.sage { background: color-mix(in srgb, var(--sage) 38%, var(--paper)); }
-.card.steel { background: color-mix(in srgb, var(--steel) 42%, var(--paper)); }
-.card.rose { background: color-mix(in srgb, var(--rose) 45%, var(--paper)); }
-.card.iris { background: color-mix(in srgb, var(--iris) 30%, var(--paper)); }
+.card.wide { grid-column: 1 / -1; }
 .card h3 { font-weight: 300; font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.15; letter-spacing: -0.01em; margin: 0.3rem 0 0.7rem; }
 .card p { margin: 0 0 0.9rem; }
 .card .more { margin-top: auto; padding-top: 0.6rem; font: 500 0.76rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -191,8 +190,8 @@ figcaption { font: 400 0.74rem/1.5 var(--mono); color: var(--muted); margin-top:
 @media (max-width: 760px) {
   .intro, .work, .entry { grid-template-columns: minmax(0, 1fr); }
   .entry { gap: 0.3rem; }
-  .hero { min-height: 82vh; padding-bottom: 3.5rem; }
-  .figcap { left: var(--gut); right: auto; }
+  .hero { min-height: 82vh; padding-bottom: 2rem; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+  .figcap { position: static; margin-top: 1.8rem; }
   .bar nav { gap: 1.1rem; width: 100%; }
   .ledger td:first-child { width: auto; }
 }

@@ -14,7 +14,7 @@ The pages work without JavaScript. Two small scripts add the figure at the top o
 
 ## The figure
 
-The home page header draws a laser stepping across an imaginary die in raster order, the way a two-photon absorption bench maps where a chip is sensitive. Sites that respond turn red and fade, leaving a faint offset, so a sensitivity map builds up as it scans. It is an illustration; no measured data is drawn. With reduced motion turned on, it shows a single still frame.
+The home page header is computed, not drawn: an electron beam entering a gate-all-around nanosheet stack, solved in your browser by the same time-dependent Schrödinger code as the [Electron Interference Explorer](/interference/). Each dot is the electron's probability density at that point. The fringes are the incoming wave interfering with its own reflection, and the three bright rows are the channels. Once the beam settles, after about 150 femtoseconds, the solver stops. With reduced motion turned on, it shows only the settled picture.
 
 ## Type and color
 
@@ -22,12 +22,9 @@ Set in IBM Plex Sans and IBM Plex Mono, under the SIL Open Font License and serv
 
 ```{=html}
 <div class="swatches">
-<div><i style="background:#fffef7"></i><span>paper #fffef7</span></div>
+<div><i style="background:#f4e4df"></i><span>paper #f4e4df</span></div>
 <div><i style="background:#0d0d0c"></i><span>ink #0d0d0c</span></div>
 <div><i style="background:#ff1500"></i><span>signal #ff1500</span></div>
-<div><i style="background:#c1cbd9"></i><span>steel #c1cbd9</span></div>
-<div><i style="background:#e1cbc8"></i><span>rose #e1cbc8</span></div>
-<div><i style="background:#bbc6a9"></i><span>sage #bbc6a9</span></div>
 </div>
 ```
 

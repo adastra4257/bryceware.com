@@ -35,7 +35,7 @@ The aim is electronics for spacecraft: parts and circuits that keep working in t
 ## Selected work
 
 ::: work
-::: {.card .steel}
+::: card
 [CERN · 2026]{.label}
 
 ### Single-event transients in an LDO regulator
@@ -59,7 +59,7 @@ Mapped a 900 × 300 µm region of an LT3083 die at 4 µm pitch with a femtosecon
 :::
 :::
 
-::: {.card .rose}
+::: card
 [Vanderbilt Fusion Project · 2023 –]{.label}
 
 ### High voltage for the Helios Mk.1 fusor
@@ -71,7 +71,7 @@ Refurbished a 1970s supply to deliver 50 kV at 10 mA, then designed the control,
 :::
 :::
 
-::: {.card .sage}
+::: card
 [ISDE · 2024 –]{.label}
 
 ### Lab RaTTS, a radiation test training simulator
@@ -83,7 +83,7 @@ Hardware for training researchers in single-event effects testing: SOLIDWORKS dr
 :::
 :::
 
-::: {.card .iris}
+::: card
 [Software · 2026]{.label}
 
 ### Leo, a planning agent
@@ -92,6 +92,18 @@ An iOS app, a background service and firmware for a small e-ink reader that toge
 
 ::: more
 [About Leo](/leo/)
+:::
+:::
+
+::: {.card .wide}
+[Software · 2026]{.label}
+
+### Electron Interference Explorer
+
+Electrons moving through textbook semiconductor devices, and through the transistors of running CMOS circuits, solved from the time-dependent Schrödinger equation as you watch. It runs in the browser, works offline, and installs on Linux and macOS.
+
+::: more
+[Open the explorer](/interference/)
 :::
 :::
 :::

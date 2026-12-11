@@ -10,6 +10,18 @@ kind: projects
 ## Current
 
 ::: entries
+::: {.entry #interference}
+::: meta
+[2026]{}
+[Active]{.status}
+:::
+::: body
+### Electron Interference Explorer
+
+Interactive figures of a coherent electron in device cross-sections (a nanosheet stack, a FinFET, a resonant-tunnelling diode, a HEMT and more) and inside the transistors of an inverter, an amplifier, a ring oscillator and an SRAM cell as they switch. A split-operator solver of the time-dependent Schrödinger equation runs in the page; a test suite checks the physics against independent results. [Open the explorer](/interference/).
+:::
+:::
+
 ::: {.entry #leo}
 ::: meta
 [2026]{}

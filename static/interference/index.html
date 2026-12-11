@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron interference explorer · Bryce Ware</title>
+<meta name="description" content="An interactive time-dependent Schrödinger solver on textbook semiconductor device cross-sections, from pn junctions and MOSFETs to nanosheets, HEMTs and an atomistic silicon lattice, and inside the transistors of running CMOS circuits.">
+<meta name="author" content="C. Bryce Ware">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4e4df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script src="js/core.js" defer></script>
+<script src="js/devices.js" defer></script>
+<script src="js/circuits.js" defer></script>
+<script src="js/draw.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the simulation</a>
+
+<header class="bar">
+  <a class="mark" href="https://www.bryceware.com/" aria-label="Bryce Ware, home page">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 20H9V6C11.5 13 15 18.5 25 20"/></svg>
+    <span>Bryce Ware</span>
+  </a>
+  <nav aria-label="Page">
+    <a href="#model">The model</a>
+    <a href="https://github.com/adastra4257/electron-interference">Source</a>
+    <button type="button" class="linkish" id="keysBtn" aria-haspopup="dialog">Keys <kbd>?</kbd></button>
+  </nav>
+</header>
+
+<header class="page-head">
+  <p class="label">Device physics · an interactive figure</p>
+  <h1>Electron interference in device cross-sections</h1>
+  <p class="lede" id="lede">A coherent electron solved from the time-dependent Schrödinger equation on textbook device geometries. Bright bands are constructive interference, dark gaps destructive.</p>
+</header>
+
+<main id="main">
+<noscript><p class="notice">This is a simulation that runs in your browser, so it needs JavaScript turned on.</p></noscript>
+
+<div class="toolbar">
+  <div class="seg" id="modeSeg" role="group" aria-label="Mode"><button type="button" data-v="device">Single device</button><button type="button" data-v="circuit">In a circuit</button></div>
+  <div class="row" id="devBtns"><button type="button" class="button solid" id="play">Pause</button><button type="button" class="button" id="relaunch">Relaunch</button></div>
+</div>
+
+<!-- ============================== single device ============================== -->
+<section id="devMode" aria-label="Single device">
+<nav class="tabs" id="devs" aria-label="Device"></nav>
+<div class="main">
+  <div class="stage">
+    <figure class="plate">
+      <div class="view" id="view" tabindex="0" aria-label="Device cross-section. Click, drag or use the up and down arrows to move the cut line.">
+        <canvas id="cv"></canvas>
+        <div id="labs"></div>
+        <div class="cut" id="cut"><span>cut</span></div>
+        <div class="scale" id="scale"><i></i><span></span></div>
+        <div class="tclock" id="clock">t = 0 fs</div>
+        <div class="idle" id="idle" hidden></div>
+      </div>
+      <div class="cbar"><span id="cbLo">0</span><canvas id="cb" width="256" height="1"></canvas><span id="cbHi">max |ψ|²</span></div>
+      <figcaption><span id="cap"></span></figcaption>
+    </figure>
+    <div class="charts">
+      <figure>
+        <figcaption class="charthead">Band edge along the cut, with the electron cloud</figcaption>
+        <div class="fig" id="fCut"><svg id="sCut" role="img" aria-label="Band edge along the cut line, with the probability density drawn on the electron's energy"></svg></div>
+      </figure>
+      <figure>
+        <figcaption class="charthead"><span id="tTitle">1D transmission along the cut</span></figcaption>
+        <div class="fig" id="fT"><svg id="sT" role="img" aria-label="Transmission probability against energy along the cut line"></svg></div>
+        <div class="read" id="resRead"></div>
+      </figure>
+    </div>
+  </div>
+  <aside class="panel" aria-label="Controls">
+    <section>
+      <h2 class="label">Electron source</h2>
+      <div class="seg" id="srcSeg" role="group" aria-label="Source"><button type="button" data-v="packet">Wave packet</button><button type="button" data-v="beam">Continuous beam</button></div>
+      <div class="ctl"><label for="E">Energy above source band edge <output id="oE"></output></label><input type="range" id="E"></div>
+      <div class="read" id="kRead"></div>
+      <div class="ctl"><label for="ang">Launch angle (positive is upward) <output id="oAng"></output></label><input type="range" id="ang" min="-60" max="60" step="1"></div>
+      <div class="ctl"><label for="wid">Beam width (FWHM) <output id="oWid"></output></label><input type="range" id="wid"></div>
+      <div class="ctl" id="massBox"><label for="mass">Effective mass</label>
+        <select id="mass"><option value="0.19">0.19 m₀ (Si transverse mass)</option><option value="0.26" selected>0.26 m₀ (Si conductivity mass)</option><option value="0.98">0.98 m₀ (Si longitudinal mass)</option><option value="0.067">0.067 m₀ (GaAs, for comparison)</option></select></div>
+    </section>
+    <section>
+      <h2 class="label">Device</h2>
+      <div id="params"></div>
+      <div class="read" id="devRead"></div>
+    </section>
+    <section>
+      <h2 class="label">View</h2>
+      <div class="seg" id="viewSeg" role="group" aria-label="Quantity shown"><button type="button" data-v="dens">|ψ|²</button><button type="button" data-v="avg">Time-averaged</button><button type="button" data-v="phase">Phase</button><button type="button" data-v="re">Re ψ</button></div>
+      <div class="ctl"><label for="gam">Contrast (gamma) <output id="oGam"></output></label><input type="range" id="gam" min="0.2" max="1" step="0.05" value="0.5"></div>
+      <div class="ctl"><label for="spd">Simulation speed <output id="oSpd"></output></label><input type="range" id="spd" min="1" max="6" step="1" value="4"></div>
+      <label class="chk"><input type="checkbox" id="ovl" checked> Show materials and labels</label>
+    </section>
+    <section>
+      <h2 class="label" id="barTitle">Where the electron went</h2>
+      <div class="bars" id="bars"></div>
+    </section>
+  </aside>
+</div>
+<div class="notes">
+  <div class="prose"><h2><span class="n">01</span><span id="nTitle"></span></h2><div id="nBody"></div><p class="ref" id="nRef"></p></div>
+  <div class="prose" id="model">
+    <h2><span class="n">02</span>What the model is</h2>
+    <p>Split-operator Fourier solution of iħ∂ψ/∂t = [−ħ²∇²/2m* + V(x,y)]ψ on a 2D grid, with absorbing contacts at the edges. Potentials are the analytic band-edge profiles drawn in the textbooks (depletion parabolas, gate-controlled barriers, 3.1 eV Si/SiO₂ conduction-band offset), not a self-consistent Poisson solution.</p>
+    <details><summary>Limits to keep in mind</summary><ul>
+      <li>Coherent, ballistic limit: no phonon, impurity or surface-roughness scattering. At 300 K these randomize the phase within roughly 5–30 nm in silicon, so real devices show only traces of these fringes, mostly at cryogenic temperature or in the shortest channels.</li>
+      <li>Single isotropic valley in the effective-mass picture. Silicon really has six anisotropic Δ valleys; switch the mass to see how m<sub>t</sub> versus m<sub>l</sub> changes the wavelength.</li>
+      <li>2D: the device is assumed uniform along the third axis.</li>
+      <li>The atomistic views use a bare electron in a model Gaussian pseudopotential on the true [110] silicon geometry. They show Bragg scattering and Bloch-wave interference qualitatively, not silicon's real indirect band structure.</li>
+      <li>The 1D transmission curve is an exact tight-binding Green's-function result for the potential along the cut alone, a useful guide to the 2D picture.</li>
+    </ul></details>
+    <details><summary>How it is checked</summary>
+      <p>The source repository has a test suite that runs with Node's built-in test runner and no other software. It checks the FFT against a direct transform, conservation of probability, the free-particle group velocity, the 1D transmission against an independent transfer-matrix calculation and the textbook square-barrier formula, and the circuit results quoted in these notes.</p>
+    </details>
+  </div>
+</div>
+</section>
+
+<!-- ============================== in a circuit ============================== -->
+<section id="cirMode" aria-label="In a circuit" hidden>
+<nav class="tabs" id="cirs" aria-label="Circuit"></nav>
+<div class="main">
+  <div class="stage">
+    <div class="cgrid">
+      <figure>
+        <figcaption class="charthead">Schematic <span class="hint">select a transistor to look inside</span></figcaption>
+        <div class="fig schf" id="schf"><svg id="sch" viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Circuit schematic"></svg></div>
+        <div class="read" id="schNote"></div>
+      </figure>
+      <figure class="plate">
+        <figcaption class="charthead"><span id="cvTitle">Inside the transistor</span></figcaption>
+        <div class="view" id="cview" style="aspect-ratio:2/1;--ar:2"><canvas id="ccv"></canvas><canvas id="carr"></canvas><div id="clabs"></div><div class="tclock" id="cclock"></div></div>
+        <p class="figtext" id="ccap" aria-live="polite"></p>
+      </figure>
+    </div>
+    <div class="charts">
+      <figure>
+        <figcaption class="charthead">Waveforms over one input period <span class="hint">drag to scrub</span></figcaption>
+        <div class="fig" id="fW" style="min-height:320px"><svg id="sW" role="img" aria-label="Circuit waveforms over one period"></svg></div>
+      </figure>
+      <figure>
+        <figcaption class="charthead"><span id="ivTitle">Output characteristics</span></figcaption>
+        <div class="fig" id="fIV" style="min-height:320px"><svg id="sIV" role="img" aria-label="Output characteristics of the selected transistor"></svg></div>
+      </figure>
+    </div>
+  </div>
+  <aside class="panel" aria-label="Controls">
+    <section>
+      <h2 class="label">Playback</h2>
+      <div class="row"><button type="button" class="button solid" id="cplay">Pause</button><span class="read" style="margin:0">Pause to let the electrons settle at this instant.</span></div>
+      <div class="ctl"><label for="ct">Circuit time <output id="oct"></output></label><input type="range" id="ct" min="0" max="1" step="0.001" value="0"></div>
+      <div class="ctl"><label for="crate">Playback rate <output id="ocrate"></output></label><input type="range" id="crate" min="1" max="6" step="1" value="4"></div>
+    </section>
+    <section><h2 class="label">Circuit</h2><div id="cparams"></div><div class="read" id="cread" aria-live="polite"></div></section>
+    <section>
+      <h2 class="label">Electrons</h2>
+      <div class="ctl"><label for="temp">Temperature <output id="otemp"></output></label><input type="range" id="temp" min="4" max="400" step="1" value="300"></div>
+      <div class="ctl"><span class="ctl-label">Energies sampled per contact</span><div class="seg" id="kSeg" role="group" aria-label="Energies sampled per contact"><button type="button" data-v="1">1 (coherent)</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button></div></div>
+      <label class="chk"><input type="checkbox" id="carrows" checked> Show current-flow arrows</label>
+      <div class="ctl"><label for="cgam">Contrast (gamma) <output id="ocgam"></output></label><input type="range" id="cgam" min="0.2" max="1" step="0.05" value="0.5"></div>
+    </section>
+    <section><h2 class="label" id="nowTitle">Selected transistor now</h2><dl class="kv" id="cnow"></dl></section>
+  </aside>
+</div>
+<div class="notes">
+  <div class="prose"><h2><span class="n">01</span><span id="cnTitle"></span></h2><div id="cnBody"></div><p class="ref" id="cnRef"></p></div>
+  <div class="prose">
+    <h2><span class="n">02</span>How the circuit and the electrons are coupled</h2>
+    <p>Each transistor's current is the ballistic Landauer current over the same barrier the 2D solver uses: I = (2q/h)∫T(E)M(E)[f<sub>S</sub> − f<sub>D</sub>]dE. Here T(E) comes from the 1D Green's function along the channel surface, and M(E) = Wk/π is the number of transverse modes across the width W. That I(V<sub>GS</sub>, V<sub>DS</sub>) table drives a SPICE-style transient solver (backward Euler with Newton iteration).</p>
+    <p>At each instant, the transistor's terminal voltages set its 2D potential. The Schrödinger solver then injects electron waves from source and drain at energies sampled from each contact's Fermi distribution, and adds their densities incoherently.</p>
+    <details><summary>Limits to keep in mind</summary><ul>
+      <li>Quasi-static: electrons settle in a few hundred femtoseconds, while the circuit moves over picoseconds. Playback is slowed so the picture can keep up; pause to see the fully settled state.</li>
+      <li>Ballistic currents are an upper bound. Scattering cuts real 20 nm-class transistors to roughly half of the ballistic limit.</li>
+      <li>Barrier height follows a fixed electrostatic rule (−0.6 eV per volt of gate, −0.1 eV per volt of drain for DIBL), not a Poisson solution. The only capacitance is C<sub>L</sub>: gate and junction capacitances are left out.</li>
+      <li>The PMOS uses the same geometry with the heavy-hole mass 0.49 m₀ in a single-band hole picture. Its Fermi level scales with 1/m at equal doping, which makes it weaker, as in real silicon.</li>
+    </ul></details>
+  </div>
+</div>
+</section>
+</main>
+
+<dialog id="keys" class="keys" aria-label="Keyboard shortcuts">
+  <p class="label">Keyboard</p>
+  <dl>
+    <div><dt>space</dt><dd>play or pause</dd></div>
+    <div><dt>r</dt><dd>relaunch the electron</dd></div>
+    <div><dt>[ ]</dt><dd>previous, next device or circuit</dd></div>
+    <div><dt>↑ ↓</dt><dd>move the cut line</dd></div>
+    <div><dt>m</dt><dd>switch between device and circuit</dd></div>
+    <div><dt>?</dt><dd>this list</dd></div>
+  </dl>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<footer class="foot">
+  <div class="foot-row">
+    <span class="label">C. Bryce Ware</span>
+    <span>Electron interference explorer <span id="version"></span></span>
+    <a href="https://www.bryceware.com/">bryceware.com</a>
+    <a href="https://github.com/adastra4257/electron-interference">Source and tests</a>
+  </div>
+  <p class="stamp">Runs entirely on your computer. No analytics, no cookies, and nothing is sent anywhere. Set in IBM Plex under the SIL Open Font License.</p>
+</footer>
+</body>
+</html>

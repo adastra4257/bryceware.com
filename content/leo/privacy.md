@@ -2,7 +2,7 @@
 title: Leo privacy policy
 head-title: Privacy policy · Leo
 description: What Leo stores, what it sends to Anthropic, and what Leo's service keeps if you pay through it.
-label: Leo · effective December 5, 2026
+label: Leo · effective December 14, 2026
 nav-leo: true
 kind: leo
 ---
@@ -12,6 +12,14 @@ Leo is made by C. Bryce Ware. Leo thinks with Anthropic's Claude, and you choose
 #### What stays on your iPhone
 
 Your list, routine, training log, your conversation with Leo, and Leo's notes about you are stored on your iPhone, in the app and in its folder in the Files app. They are not sent to the developer.
+
+#### Your copy in iCloud (only if you turn it on)
+
+Leo can keep a copy of all of the above in your own iCloud, so that you can use Leo on your Mac and read your list in a browser at [bryceware.com/leo/view](/leo/view/). It is off until you turn it on in Menu, Connections, and turning it off removes the copy.
+
+Your data stays secure in iCloud. The copy is in your private iCloud storage, which only your Apple Account can open, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). The developer cannot read it, and it never passes through a Leo server. Your Anthropic key and your account with Leo's service are not in it. The web page reads the copy inside your browser and sends nothing to this site.
+
+You can make iCloud itself safer, and Leo's menu explains how: Advanced Data Protection, two-factor authentication, a passcode on every device, and turning off iCloud on the web if you don't use it. None of these is required.
 
 #### What is sent to Anthropic
 

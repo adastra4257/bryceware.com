@@ -11,7 +11,7 @@
 // Apple and opens nothing without the person's own sign-in.
 (function () {
   'use strict';
-  var TOKEN = '';
+  var TOKEN = 'bf2d98c71edd0f910152f283c1115b4d4746b1ebdc3abd54ab18fdc201dbfd50'; // "Leo web view", Production, 2026-12-14
   var CONTAINER = 'iCloud.com.bryceware.leo';
 
   var box = document.getElementById('leo-view');

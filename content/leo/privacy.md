@@ -11,13 +11,13 @@ Leo is made by C. Bryce Ware. Leo thinks with Anthropic's Claude, and you choose
 
 #### What stays on your iPhone
 
-Your list, routine, training log, your conversation with Leo, small previews of the photos you send it, the words of your recordings, your jobs and sheets if you use Work, and Leo's notes about you are stored on your iPhone, in the app and in its folder in the Files app. They are not sent to the developer.
+Your list, routine, training log, your conversation with Leo, small previews of the photos you send it, the words of your recordings, your jobs and sheets if you use Work, your behavior log if you use Behavior, the private names you list, and Leo's notes about you are stored on your iPhone, in the app and in its folder in the Files app. They are not sent to the developer.
 
 #### Your copy in iCloud (only if you turn it on)
 
 Leo can keep a copy of all of the above in your own iCloud, so that you can use Leo on your Mac and read your list in a browser at [bryceware.com/leo/view](/leo/view/). It is off until you turn it on in Menu, Connections, and turning it off removes the copy.
 
-Your data stays secure in iCloud. The copy is in your private iCloud storage, which only your Apple Account can open, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). The developer cannot read it, and it never passes through a Leo server. Your Anthropic key and your account with Leo's service are not in it. The web page reads the copy inside your browser and sends nothing to this site.
+Your data stays secure in iCloud. The copy is in your private iCloud storage, which only your Apple Account can open, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). The developer cannot read it, and it never passes through a Leo server. Your private names, your behavior log, your Anthropic key and your account with Leo's service are not in it. The web page reads the copy inside your browser and sends nothing to this site.
 
 You can make iCloud itself safer, and Leo's menu explains how: Advanced Data Protection, two-factor authentication, a passcode on every device, and turning off iCloud on the web if you don't use it. None of these is required.
 
@@ -33,7 +33,13 @@ Two more things are sent only when you choose:
 - A photo you add to a message goes with that message, once. Your device first makes a smaller copy, without the place and time a camera writes into it. Leo keeps only a small preview, in the chat.
 - The words of a recording go once, when you ask Leo to write it up.
 
-What you keep under Work (jobs and sheets) is never sent to Anthropic.
+What you keep under Work (jobs and sheets) and under Behavior is never sent to Anthropic. The behavior log leaves your device only when you share it.
+
+#### Names and numbers held back
+
+You can list names to keep private (Menu, You, Private names). Before anything goes to Anthropic, your device swaps each listed name for a code like Person-1, and puts the name back in Leo's answer. Card numbers, Social Security numbers, and bank account and routing numbers are held back the same way, with nothing to list.
+
+This can't catch everything. A name you haven't listed, a nickname, a name a recording misspells badly, a number written in an unusual way, and anything inside a photo are sent as they are.
 
 Either way, Anthropic's [privacy policy](https://www.anthropic.com/legal/privacy) covers what Anthropic does with it.
 
@@ -67,7 +73,7 @@ Once a day, Leo asks the App Store whether a newer version of Leo is listed. The
 
 #### Leo reader (optional)
 
-If you pair a Leo e-ink reader, your list, routine, notes, and any jobs and sheets sync to it directly over an encrypted Bluetooth link. The reader has no lock: anyone holding it can read what is on it.
+If you pair a Leo e-ink reader, your list, routine, notes, any jobs and sheets, and the next two weeks of the calendars you allowed sync to it directly over an encrypted Bluetooth link. The reader has no lock: anyone holding it can read what is on it. You can leave the calendar off it in Menu, Connections.
 
 #### Hub (optional)
 

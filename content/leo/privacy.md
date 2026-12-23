@@ -2,7 +2,7 @@
 title: Leo privacy policy
 head-title: Privacy policy · Leo
 description: What Leo stores, what it sends to Anthropic, and what Leo's service keeps if you pay through it.
-label: Leo · effective December 14, 2026
+label: Leo · effective December 23, 2026
 nav-leo: true
 kind: leo
 ---
@@ -11,7 +11,7 @@ Leo is made by C. Bryce Ware. Leo thinks with Anthropic's Claude, and you choose
 
 #### What stays on your iPhone
 
-Your list, routine, training log, your conversation with Leo, and Leo's notes about you are stored on your iPhone, in the app and in its folder in the Files app. They are not sent to the developer.
+Your list, routine, training log, your conversation with Leo, small previews of the photos you send it, the words of your recordings, your jobs and sheets if you use Work, and Leo's notes about you are stored on your iPhone, in the app and in its folder in the Files app. They are not sent to the developer.
 
 #### Your copy in iCloud (only if you turn it on)
 
@@ -27,6 +27,13 @@ When Leo thinks, it sends what it needs for that moment (that day's list, routin
 
 - With your own key, it goes straight to Anthropic under your key, and Anthropic handles it under your own agreement with Anthropic. The developer never receives it.
 - If you pay through Leo, it goes to Anthropic through Leo's service, under the developer's key. The service passes it on and keeps none of it.
+
+Two more things are sent only when you choose:
+
+- A photo you add to a message goes with that message, once. Your device first makes a smaller copy, without the place and time a camera writes into it. Leo keeps only a small preview, in the chat.
+- The words of a recording go once, when you ask Leo to write it up.
+
+What you keep under Work (jobs and sheets) is never sent to Anthropic.
 
 Either way, Anthropic's [privacy policy](https://www.anthropic.com/legal/privacy) covers what Anthropic does with it.
 
@@ -48,7 +55,7 @@ If you use your own key, it is stored in the iOS Keychain on your device and sen
 
 #### Your voice
 
-The microphone is used only while the microphone button is on. Your iPhone turns what you say into words by itself; the sound is not sent anywhere, and Leo gets only the words. Reading Leo's replies aloud uses your iPhone's own voices.
+The microphone is used only while the microphone button or a recording you started is on. A recording goes on when the screen locks, until you stop it. Your iPhone or Mac turns what it hears into words by itself; the sound is never kept and is not sent anywhere, and Leo gets only the words. Reading Leo's replies aloud uses your iPhone's own voices.
 
 #### Calendars
 
@@ -60,7 +67,7 @@ Once a day, Leo asks the App Store whether a newer version of Leo is listed. The
 
 #### Leo reader (optional)
 
-If you pair a Leo e-ink reader, your list and routine sync to it directly over an encrypted Bluetooth link.
+If you pair a Leo e-ink reader, your list, routine, notes, and any jobs and sheets sync to it directly over an encrypted Bluetooth link. The reader has no lock: anyone holding it can read what is on it.
 
 #### Hub (optional)
 

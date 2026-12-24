@@ -8,9 +8,9 @@ nav-leo: true
 kind: leo
 ---
 
-The Leo reader is an Xteink X4 (or X3) e-ink reader running Leo's firmware. It starts on your list. It shows Today, your list, your routine and your gym session, and you tick things off with its buttons. Your iPhone keeps it up to date over Bluetooth. It needs no Wi-Fi and no account.
+The Leo reader is an Xteink X4 (or X3) e-ink reader running Leo's firmware. It starts on your list. It shows Today, your list, your routine and your gym session, and you tick things off with its buttons. Under Apps it also has your notes and the next two weeks of your calendar, to read. Your iPhone keeps it up to date over Bluetooth. It needs no Wi-Fi and no account.
 
-It is still a reader. Leo's firmware is built on [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader), an open-source firmware for these devices, and your books are one row away, under **Books (CrossPoint)**.
+It is still a reader. Leo's firmware is built on [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader), an open-source firmware for these devices, and your books are in **Apps**, under **Books**.
 
 The reader is optional. Leo works without it.
 
@@ -36,12 +36,16 @@ Some readers bought from third-party stores have USB installs locked at the fact
 ## Pair it with your phone
 
 ::: steps
-1. On the reader, go to the System tab and choose **Pair with phone**. It shows a six-digit code.
+1. On the reader, open **Apps**, then **Settings**, and choose **Pair with phone**. It shows a six-digit code.
 2. In the Leo app, open the menu (☰), then Connections, then **Pair a reader**.
 3. Type the code when your iPhone asks for it.
 :::
 
-After that, choose **Sync with phone** on the reader whenever you want, with your iPhone nearby.
+After that, choose **Sync** in Apps whenever you want, with your iPhone nearby.
+
+Notes and the calendar need Leo 1.7.0 or later on the iPhone. The calendar also needs Leo to be allowed to read your calendars; turn it off for the reader in the app's Menu, Connections.
+
+The reader has no lock: anyone holding it can read what is on it. It shows your list while it sleeps. To show nothing instead, open Apps, Settings, **While asleep**.
 
 ## Go back to stock CrossPoint
 
@@ -65,7 +69,7 @@ Can I add tasks on the reader?
 :   Yes. *Add a task* on the list opens a keyboard. The task reaches your phone at the next sync.
 
 Can I still read books?
-:   Yes. **Books (CrossPoint)** at the bottom of the list opens CrossPoint as it always was.
+:   Yes. **Books**, in Apps, opens CrossPoint as it always was.
 :::
 
 [Back to Leo](/leo/){.button}
